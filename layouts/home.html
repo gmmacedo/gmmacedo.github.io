@@ -17,7 +17,7 @@
           {{ end }}
         </div>
       </div>
-      {{ with $project }}{{ partial "project-preview.html" . }}{{ end }}
+      {{ with $project }}{{ partial "project-preview.html" (dict "project" . "gallery" true) }}{{ end }}
     </section>
 
     <div class="home-sections">

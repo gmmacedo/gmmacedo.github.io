@@ -10,7 +10,7 @@
       <div class="site-archive-entries">
         {{ range $paginator.Pages }}
           <div class="site-archive-row">
-            {{ if eq .Section "portfolio" }}{{ partial "project-preview.html" . }}{{ end }}
+            {{ if eq .Section "portfolio" }}{{ partial "project-preview.html" (dict "project" .) }}{{ end }}
             {{ partial "editorial-entry.html" (dict "page" . "archive" true) }}
           </div>
         {{ end }}

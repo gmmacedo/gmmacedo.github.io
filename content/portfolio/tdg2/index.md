@@ -6,6 +6,13 @@ categories: ["geoprocessamento", "python", "database"]
 description: "Análise geoquímica e interpolação espacial com Python e QGIS, com uma comparação de nove valores de potência no método IDW."
 cover: Contour_plot.png
 coverCaption: "Interpolação IDW com potências de 1 a 9"
+previewImages:
+  - file: localizacao.png
+    caption: "Estações de amostragem de zinco"
+  - file: mapa_isolinhas_mn_germano.png
+    caption: "Relevo geoquímico de manganês"
+  - file: relevoGeoquimico.png
+    caption: "Curvas de nível de concentração de zinco"
 ---
 
 Quando uma amostra apresenta um teor elevado de metal, faz diferença saber o que acontece ao redor dela. O valor também é alto nas amostras vizinhas? Ou ele se destaca em uma área onde os teores costumam ser baixos? Na disciplina de Tratamento de Dados Geológicos I da UFRN, usei Python e QGIS para investigar essas perguntas com dados geoquímicos.

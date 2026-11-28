@@ -1,0 +1,7 @@
+{{ $preview := .slide.image.Resize "840x webp" }}
+<a href="{{ .project.RelPermalink }}" class="project-preview-link" aria-label="{{ T "siteViewProject" .project.Title }}">
+  <img src="{{ $preview.RelPermalink }}" width="{{ $preview.Width }}" height="{{ $preview.Height }}" alt="{{ .slide.caption }}" decoding="async"{{ if .lazy }} loading="lazy"{{ end }} data-image-viewer-source="{{ .slide.image.RelPermalink }}" data-image-viewer-caption="{{ .slide.caption }}">
+</a>
+{{ with .slide.caption }}
+  <figcaption class="project-preview-caption">{{ . }} <span aria-hidden="true">↗</span></figcaption>
+{{ end }}

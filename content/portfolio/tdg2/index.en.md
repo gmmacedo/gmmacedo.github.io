@@ -6,6 +6,13 @@ categories: ["geospatial analysis", "python", "database"]
 description: "Geochemical analysis and spatial interpolation with Python and QGIS, comparing nine power values for inverse distance weighting."
 cover: Contour_plot.png
 coverCaption: "IDW interpolation with power values from 1 to 9"
+previewImages:
+  - file: localizacao.png
+    caption: "Zinc sampling locations"
+  - file: mapa_isolinhas_mn_germano.png
+    caption: "Manganese geochemical surface"
+  - file: relevoGeoquimico.png
+    caption: "Zinc concentration contours"
 ---
 
 When a sample contains a high concentration of metal, the surrounding samples give that measurement context. Are their concentrations high as well? Or does this sample stand out in an area where concentrations are usually low? In the Geological Data Analysis I course at the Federal University of Rio Grande do Norte (UFRN), I used Python and QGIS to investigate these questions with geochemical data.

@@ -9,6 +9,9 @@ siteAllPosts: Todos os artigos
 siteTopics: Temas
 siteInThisArticle: Neste texto
 siteViewProject: 'Ver projeto: {{ . }}'
+siteProjectImages: 'Imagens do projeto: {{ . }}'
+sitePreviousImage: Anterior
+siteNextImage: Próxima
 siteReadingTime: '{{ . }} min de leitura'
 siteInteractiveMap: Mapa interativo
 siteImageViewer: Visualizador de imagens

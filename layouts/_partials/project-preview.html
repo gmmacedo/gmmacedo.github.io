@@ -1,14 +1,44 @@
-{{ $project := . }}
-{{ with .Params.cover }}
-  {{ with $project.Resources.GetMatch . }}
-    {{ $preview := .Resize "840x webp" }}
-    <figure class="project-preview">
-      <a href="{{ $project.RelPermalink }}" class="project-preview-link" aria-label="{{ T "siteViewProject" $project.Title }}">
-        <img src="{{ $preview.RelPermalink }}" width="{{ $preview.Width }}" height="{{ $preview.Height }}" alt="{{ $project.Params.coverCaption }}" decoding="async" data-image-viewer-source="{{ .RelPermalink }}" data-image-viewer-caption="{{ $project.Params.coverCaption }}">
-      </a>
-      {{ with $project.Params.coverCaption }}
-        <figcaption class="project-preview-caption">{{ . }} <span aria-hidden="true">↗</span></figcaption>
-      {{ end }}
-    </figure>
+{{ $project := .project }}
+{{ $images := slice }}
+{{ with $project.Params.cover }}
+  {{ $images = $images | append (dict "file" . "caption" $project.Params.coverCaption) }}
+{{ end }}
+{{ if .gallery }}
+  {{ with $project.Params.previewImages }}
+    {{ $images = $images | append . }}
   {{ end }}
+{{ end }}
+{{ $slides := slice }}
+{{ range $images }}
+  {{ $details := . }}
+  {{ with $project.Resources.GetMatch .file }}
+    {{ $slides = $slides | append (dict "image" . "caption" $details.caption) }}
+  {{ end }}
+{{ end }}
+
+{{ if gt (len $slides) 1 }}
+  <div class="project-preview project-gallery" role="group" aria-label="{{ T "siteProjectImages" $project.Title }}" data-project-gallery>
+    <div class="project-gallery-viewport">
+      {{ range $index, $slide := $slides }}
+        <figure class="project-gallery-slide" data-project-slide{{ if eq $index 0 }} data-active{{ end }}>
+          {{ partial "project-preview-image.html" (dict "project" $project "slide" $slide "lazy" (gt $index 0)) }}
+        </figure>
+      {{ end }}
+    </div>
+    <div class="project-gallery-controls" data-gallery-controls hidden>
+      <button type="button" data-gallery-previous>{{ T "sitePreviousImage" }}</button>
+      <span aria-live="polite" aria-atomic="true">
+        <span data-gallery-position>1 / {{ len $slides }}</span>
+        <span class="hx:sr-only" data-gallery-caption>{{ (index $slides 0).caption }}</span>
+      </span>
+      <button type="button" data-gallery-next>{{ T "siteNextImage" }}</button>
+    </div>
+  </div>
+  {{ $script := resources.Get "js/project-gallery.js" }}
+  {{ if hugo.IsProduction }}{{ $script = $script | minify | fingerprint }}{{ end }}
+  <script defer src="{{ $script.RelPermalink }}"{{ with $script.Data.Integrity }} integrity="{{ . }}"{{ end }}></script>
+{{ else if $slides }}
+  <figure class="project-preview">
+    {{ partial "project-preview-image.html" (dict "project" $project "slide" (index $slides 0)) }}
+  </figure>
 {{ end }}

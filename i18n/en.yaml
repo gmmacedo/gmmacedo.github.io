@@ -9,6 +9,9 @@ siteAllPosts: All posts
 siteTopics: Topics
 siteInThisArticle: In this article
 siteViewProject: 'View project: {{ . }}'
+siteProjectImages: 'Project images: {{ . }}'
+sitePreviousImage: Previous
+siteNextImage: Next
 siteReadingTime: '{{ . }} min read'
 siteInteractiveMap: Interactive map
 siteImageViewer: Image viewer
