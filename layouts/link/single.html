@@ -1,0 +1,18 @@
+{{ define "main" }}
+  <main id="content" class="profile-links">
+    <header>
+      {{ with .Params.avatar }}<img class="profile-links-mark" src="{{ . }}" width="72" height="72" alt="">{{ end }}
+      <h1>{{ .Params.profileName | default .Title }}</h1>
+      {{ .Content }}
+    </header>
+    <nav aria-label="{{ .Title }}">
+      {{ range .Params.links }}
+        <a href="{{ .url }}">
+          {{ .label }}
+          {{ with .description }}<small>{{ . }}</small>{{ end }}
+          <span aria-hidden="true">{{ if (urls.Parse .url).Host }}↗{{ else }}→{{ end }}</span>
+        </a>
+      {{ end }}
+    </nav>
+  </main>
+{{ end }}

@@ -834,3 +834,64 @@ html:has(.image-viewer[open]) {
     gap: 0.5rem;
   }
 }
+
+.profile-links {
+  width: min(30rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: clamp(2rem, 6vw, 5rem);
+  text-align: center;
+}
+
+.profile-links-mark {
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+}
+
+.profile-links h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.1;
+}
+
+.profile-links p {
+  color: var(--site-muted);
+  margin-block: .65rem 2rem;
+}
+
+.profile-links nav {
+  display: grid;
+  gap: .75rem;
+}
+
+.profile-links nav a {
+  position: relative;
+  padding: .85rem 3rem;
+  border: 1px solid var(--site-line);
+  border-radius: .5rem;
+  background: var(--site-surface);
+  font-weight: 700;
+}
+
+.profile-links nav a span {
+  position: absolute;
+  inset-inline-end: 1.25rem;
+  color: var(--site-accent);
+}
+
+.profile-links nav a:is(:hover, :focus-visible) {
+  border-color: var(--site-accent);
+  color: var(--site-accent);
+}
+
+.profile-links nav small {
+  display: block;
+  margin-block-start: .2rem;
+  color: var(--site-muted);
+  font-size: .9rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.profile-links nav a span {
+  top: 50%;
+  transform: translateY(-50%);
+}
